@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Precision Detailing | Norfolk's #1 Auto Detailing Service</title>
+<meta name="description" content="Norfolk's premier auto detailing service. Professional exterior, interior, engine detailing & ceramic coating. Schedule your appointment today." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: #fff; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+  img { display: block; width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+  /* UTILITIES */
+  .gold-text { background: linear-gradient(135deg, #C9A84C, #E8C96A, #C9A84C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.25); border-radius: 50px; padding: 6px 14px; margin-bottom: 16px; }
+  .section-title { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .section-sub { color: rgba(255,255,255,.5); line-height: 1.7; max-width: 520px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .btn-gold { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg,#C9A84C,#E8C96A); color: #000; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 36px; border-radius: 6px; border: none; cursor: pointer; transition: transform .25s, box-shadow .25s; }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,.45); }
+  .btn-outline { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 15px 36px; border-radius: 6px; border: 2px solid rgba(255,255,255,.22); cursor: pointer; transition: border-color .25s, color .25s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .divider { width: 100%; height: 1px; background: rgba(255,255,255,.06); }
+
+  /* NAV */
+  #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; transition: background .3s, border .3s; }
+  #navbar.scrolled { background: rgba(10,10,10,.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(201,168,76,.14); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-icon { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#C9A84C,#E8C96A); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: #000; flex-shrink: 0; }
+  .nav-logo-text { line-height: 1.2; }
+  .nav-logo-text strong { display: block; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 900; }
+  .nav-logo-text span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.65); transition: color .2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { display: flex; }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; color: #fff; }
+  .mobile-menu { display: none; flex-direction: column; gap: 16px; padding: 0 24px 24px; background: rgba(10,10,10,.98); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.65); padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+
+  /* HERO */
+  #hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #hero .bg { position: absolute; inset: 0; }
+  #hero .bg img { width: 100%; height: 100%; object-fit: cover; }
+  #hero .overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.75) 100%); }
+  #hero .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,.07) 0%, transparent 60%); }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 140px 24px 80px; max-width: 900px; margin: 0 auto; }
+  .hero-content h1 { font-size: clamp(44px, 8vw, 88px); font-weight: 900; line-height: 1; letter-spacing: -1px; margin-bottom: 24px; }
+  .hero-content p { font-size: 18px; color: rgba(255,255,255,.65); line-height: 1.7; max-width: 560px; margin: 0 auto 44px; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); max-width: 560px; margin: 72px auto 0; border: 1px solid rgba(201,168,76,.18); border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.5); backdrop-filter: blur(10px); }
+  .stat { padding: 24px 16px; text-align: center; border-right: 1px solid rgba(201,168,76,.12); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-size: 28px; font-weight: 900; background: linear-gradient(135deg,#C9A84C,#E8C96A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: 4px; }
+  .scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,.25); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(201,168,76,.5), transparent); }
+
+  /* SERVICES */
+  #services { padding: 112px 0; background: var(--dark); }
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .service-card { background: var(--dark3); border: 1px solid rgba(255,255,255,.05); border-radius: 14px; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; position: relative; }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,.25); box-shadow: 0 24px 64px rgba(0,0,0,.6); }
+  .service-img { position: relative; height: 200px; overflow: hidden; }
+  .service-img img { height: 100%; object-fit: cover; transition: transform .6s; }
+  .service-card:hover .service-img img { transform: scale(1.08); }
+  .service-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,.85) 0%, transparent 60%); }
+  .service-body { padding: 28px 24px 32px; }
+  .service-tag { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .service-body h3 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .service-body p { font-size: 13.5px; color: rgba(255,255,255,.52); line-height: 1.7; }
+  .service-link { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 18px; transition: gap .2s; }
+  .service-card:hover .service-link { gap: 10px; }
+
+  /* PACKAGES */
+  #packages { padding: 112px 0; background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 50%, var(--dark) 100%); }
+  .packages-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 960px; margin: 0 auto; }
+  .pkg-card { background: var(--dark3); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .pkg-card:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .pkg-card.featured { border-color: var(--gold); box-shadow: 0 0 60px rgba(201,168,76,.12); }
+  .pkg-badge { background: linear-gradient(135deg,#C9A84C,#E8C96A); color: #000; font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; text-align: center; padding: 8px; }
+  .pkg-body { padding: 32px 28px; }
+  .pkg-tagline { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .pkg-name { font-size: 26px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+  .pkg-price { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 24px; }
+  .pkg-price-num { font-size: 44px; font-weight: 900; color: #fff; line-height: 1; }
+  .pkg-price-sub { font-size: 13px; color: rgba(255,255,255,.35); margin-bottom: 4px; }
+  .pkg-divider { width: 100%; height: 1px; background: rgba(255,255,255,.07); margin-bottom: 24px; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .pkg-features li { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.5; }
+  .check { width: 18px; height: 18px; border-radius: 50%; background: rgba(201,168,76,.15); color: var(--gold); font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .pkg-note { text-align: center; color: rgba(255,255,255,.3); font-size: 12px; margin-top: 28px; }
+  .pkg-note a { color: var(--gold); text-decoration: underline; }
+
+  /* WHY US */
+  #whyus { padding: 112px 0; background: var(--dark2); }
+  .whyus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .whyus-img { position: relative; }
+  .whyus-img-inner { position: relative; border-radius: 20px; overflow: hidden; height: 520px; }
+  .whyus-img-inner img { height: 100%; object-fit: cover; }
+  .whyus-badge { position: absolute; bottom: -32px; right: -20px; background: linear-gradient(135deg,#C9A84C,#E8C96A); color: #000; border-radius: 14px; padding: 24px 28px; text-align: center; }
+  .whyus-badge-num { font-size: 40px; font-weight: 900; line-height: 1; }
+  .whyus-badge-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+  .whyus-text { padding-bottom: 32px; }
+  .whyus-text .section-sub { margin: 0 0 40px; }
+  .reason { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 28px; }
+  .reason-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.2); color: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .reason-icon svg { width: 22px; height: 22px; }
+  .reason h4 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+  .reason p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.65; }
+
+  /* GALLERY */
+  #gallery { padding: 112px 0; background: var(--dark); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: auto auto; gap: 12px; }
+  .gallery-item { position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4) { height: 320px; }
+  .gallery-item:not(:nth-child(1)):not(:nth-child(4)) { height: 240px; }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(201,168,76,.12); opacity: 0; display: flex; align-items: center; justify-content: center; transition: opacity .3s; backdrop-filter: blur(2px); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-plus { width: 48px; height: 48px; border-radius: 50%; background: rgba(201,168,76,.9); display: flex; align-items: center; justify-content: center; color: #000; font-size: 22px; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  #testimonials { padding: 112px 0; background: var(--dark2); }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .testi-card { background: var(--dark3); border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: 36px 32px; }
+  .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.8; font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg,#C9A84C,#E8C96A); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: #000; flex-shrink: 0; }
+  .testi-name { font-size: 14px; font-weight: 800; color: #fff; }
+  .testi-vehicle { font-size: 12px; color: rgba(255,255,255,.35); }
+
+  /* ABOUT */
+  #about { padding: 112px 0; background: var(--dark); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img { position: relative; border-radius: 20px; overflow: hidden; height: 520px; }
+  .about-img img { height: 100%; object-fit: cover; }
+  .about-text .section-sub { margin: 0 0 28px; }
+  .about-mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 36px; }
+  .mini-stat { text-align: center; padding: 18px 12px; border-radius: 12px; background: rgba(201,168,76,.06); border: 1px solid rgba(201,168,76,.14); }
+  .mini-stat-num { font-size: 22px; font-weight: 900; background: linear-gradient(135deg,#C9A84C,#E8C96A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .mini-stat-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: 4px; }
+
+  /* CTA BANNER */
+  #cta-banner { position: relative; padding: 112px 0; overflow: hidden; }
+  #cta-banner .bg { position: absolute; inset: 0; }
+  #cta-banner .bg img { height: 100%; object-fit: cover; opacity: .18; }
+  #cta-banner .overlay { position: absolute; inset: 0; background: linear-gradient(135deg,rgba(17,17,17,.92),rgba(17,17,17,.75)); }
+  .cta-content { position: relative; z-index: 2; text-align: center; max-width: 700px; margin: 0 auto; padding: 0 24px; }
+  .cta-content h2 { font-size: clamp(36px,6vw,64px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+  .cta-content p { font-size: 17px; color: rgba(255,255,255,.6); line-height: 1.7; margin-bottom: 44px; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* CONTACT */
+  #contact { padding: 112px 0; background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-info .section-sub { margin: 0 0 44px; }
+  .contact-item { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+  .contact-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.2); color: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s; }
+  .contact-item:hover .contact-icon { transform: scale(1.1); }
+  .contact-icon svg { width: 20px; height: 20px; }
+  .contact-detail-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 3px; }
+  .contact-detail-value { font-size: 14px; color: rgba(255,255,255,.75); font-weight: 500; }
+  .contact-form { background: var(--dark3); border: 1px solid rgba(255,255,255,.07); border-radius: 18px; padding: 40px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.45); display: block; margin-bottom: 8px; }
+  .form-input { width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: #fff; padding: 13px 15px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s; }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(255,255,255,.25); }
+  select.form-input option { background: #1A1A1A; }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .form-submit { width: 100%; justify-content: center; margin-top: 8px; font-size: 13px; }
+  .success-msg { text-align: center; padding: 60px 20px; }
+  .success-icon { width: 72px; height: 72px; border-radius: 50%; background: rgba(201,168,76,.12); border: 2px solid var(--gold); color: var(--gold); font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .success-msg h3 { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+  .success-msg p { font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.6; }
+
+  /* FOOTER */
+  footer { background: #050505; border-top: 1px solid rgba(255,255,255,.05); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding: 72px 0 48px; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,.38); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); color: var(--gold); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; cursor: pointer; }
+  .social-btn:hover { transform: scale(1.12); background: rgba(201,168,76,.12); }
+  .footer-col h4 { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .footer-col li a, .footer-col li { font-size: 13px; color: rgba(255,255,255,.38); transition: color .2s; }
+  .footer-col li a:hover { color: rgba(255,255,255,.7); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.05); font-size: 12px; color: rgba(255,255,255,.22); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,.22); transition: color .2s; }
+  .footer-links a:hover { color: rgba(255,255,255,.5); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .packages-grid { grid-template-columns: 1fr; max-width: 420px; }
+    .whyus-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .whyus-badge { right: 0; bottom: -24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { height: 200px; }
+    .gallery-item:not(:nth-child(1)):not(:nth-child(4)) { height: 180px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(201,168,76,.12); }
+    .stat:last-child { border-bottom: none; }
+    .about-mini-stats { grid-template-columns: 1fr; }
+    .contact-form { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">PD</div>
+    <div class="nav-logo-text">
+      <strong>Precision</strong>
+      <span>Detailing</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta btn-gold" style="padding:12px 24px;font-size:11px;">Book Now</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <svg id="ham-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#packages" onclick="closeMenu()">Packages</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#contact" class="btn-gold" onclick="closeMenu()" style="justify-content:center;margin-top:8px;">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div id="hero">
+    <div class="bg">
+      <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1920&q=80" alt="Luxury car detailing" loading="eager" />
+    </div>
+    <div class="overlay"></div>
+    <div class="glow"></div>
+    <div class="hero-content">
+      <div class="badge">Norfolk's #1 Auto Detailing Service</div>
+      <h1 class="serif">
+        Your Car Deserves<br/>
+        <span class="gold-text">Perfection.</span>
+      </h1>
+      <p>Professional auto detailing that restores, protects, and transforms every vehicle we touch. Serving Norfolk, VA and surrounding areas.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">
+          Schedule Your Detail
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#services" class="btn-outline">View Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Vehicles Detailed</div></div>
+        <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Average Rating</div></div>
+        <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">What We Do</div>
+      <h2 class="section-title serif">Our <span class="gold-text">Services</span></h2>
+      <p class="section-sub">Every service is performed with premium products and obsessive attention to detail — because your vehicle deserves nothing less.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=600&q=80" alt="Exterior wash" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Full Exterior Wash</h3>
+          <p>Hand wash, clay bar treatment, wheel & tire cleaning, glass polishing, and a protective wax coat to restore your car's showroom shine.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Interior cleaning" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Interior Deep Clean</h3>
+          <p>Complete vacuum, steam cleaning, leather/fabric conditioning, dashboard detail, and odor elimination for a fresh, spotless cabin.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Engine detailing" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Engine Detailing</h3>
+          <p>Professional engine bay degreasing and detailing that leaves your engine clean, protected, and looking its absolute best.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&q=80" alt="Paint correction" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Paint Correction</h3>
+          <p>Multi-stage machine polishing to remove swirl marks, scratches, oxidation, and water spots — revealing flawless, mirror-like paint.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Ceramic coating" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Ceramic Coating</h3>
+          <p>Professional-grade nano-ceramic coating that bonds to your paint, providing years of protection against UV, dirt, and water damage.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=600&q=80" alt="Pet hair removal" loading="lazy" />
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag">✦ Service</div>
+          <h3>Pet Hair & Stain Removal</h3>
+          <p>Specialized tools and techniques to completely eliminate stubborn pet hair, tough stains, and odors from every surface.</p>
+          <div class="service-link">Learn More <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">Pricing</div>
+      <h2 class="section-title serif">Choose Your <span class="gold-text">Package</span></h2>
+      <p class="section-sub">Transparent pricing, no surprises. Choose the package that fits your vehicle and your needs.</p>
+    </div>
+    <div class="packages-grid">
+
+      <div class="pkg-card">
+        <div class="pkg-body">
+          <div class="pkg-tagline">The perfect starting point</div>
+          <div class="pkg-name">Essential</div>
+          <div class="pkg-price"><span class="pkg-price-num">$89</span><span class="pkg-price-sub">&nbsp;/starting</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span>Exterior hand wash & dry</li>
+            <li><span class="check">✓</span>Window cleaning (exterior)</li>
+            <li><span class="check">✓</span>Tire & wheel cleaning</li>
+            <li><span class="check">✓</span>Interior vacuum</li>
+            <li><span class="check">✓</span>Dashboard wipe-down</li>
+            <li><span class="check">✓</span>Air freshener</li>
+          </ul>
+          <a href="#contact" class="btn-outline form-submit">Book Essential</a>
+        </div>
+      </div>
+
+      <div class="pkg-card featured">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-body">
+          <div class="pkg-tagline">Our most popular package</div>
+          <div class="pkg-name">Signature</div>
+          <div class="pkg-price"><span class="pkg-price-num">$179</span><span class="pkg-price-sub">&nbsp;/starting</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span>Everything in Essential</li>
+            <li><span class="check">✓</span>Clay bar treatment</li>
+            <li><span class="check">✓</span>Hand wax & paint sealant</li>
+            <li><span class="check">✓</span>Interior deep clean & steam</li>
+            <li><span class="check">✓</span>Leather conditioning</li>
+            <li><span class="check">✓</span>Odor elimination</li>
+            <li><span class="check">✓</span>Glass coating (interior)</li>
+          </ul>
+          <a href="#contact" class="btn-gold form-submit">Book Signature</a>
+        </div>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-body">
+          <div class="pkg-tagline">The ultimate transformation</div>
+          <div class="pkg-name">Prestige</div>
+          <div class="pkg-price"><span class="pkg-price-num">$299</span><span class="pkg-price-sub">&nbsp;/starting</span></div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-features">
+            <li><span class="check">✓</span>Everything in Signature</li>
+            <li><span class="check">✓</span>Single-stage paint correction</li>
+            <li><span class="check">✓</span>Engine bay detail</li>
+            <li><span class="check">✓</span>Ceramic spray coating</li>
+            <li><span class="check">✓</span>Door jamb detail</li>
+            <li><span class="check">✓</span>Pet hair removal</li>
+            <li><span class="check">✓</span>Complimentary follow-up wash</li>
+          </ul>
+          <a href="#contact" class="btn-outline form-submit">Book Prestige</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="pkg-note" style="margin-top:32px;">
+      Prices vary by vehicle size. SUVs & trucks may be subject to additional charge.
+      <a href="#contact">Get a custom quote →</a>
+    </p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="whyus">
+  <div class="container">
+    <div class="whyus-grid">
+      <div class="whyus-img">
+        <div class="whyus-img-inner">
+          <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&q=80" alt="Professional detailer" loading="lazy" />
+        </div>
+        <div class="whyus-badge">
+          <div class="whyus-badge-num">500+</div>
+          <div class="whyus-badge-label">Happy Clients</div>
+        </div>
+      </div>
+      <div class="whyus-text">
+        <div class="badge">Why Choose Us</div>
+        <h2 class="section-title serif">Norfolk's Most<br/><span class="gold-text">Trusted Detailers</span></h2>
+        <p class="section-sub" style="margin-bottom:40px;">We're not just washing cars — we're protecting your investment. Every vehicle receives the same meticulous care whether it's a daily driver or an exotic.</p>
+        <div class="reason">
+          <div class="reason-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Certified Professionals</h4><p>Our detailers are trained and certified, using industry-best techniques and premium products on every vehicle.</p></div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>On-Time Guarantee</h4><p>We respect your time. Your appointment starts when it's supposed to — no waiting around.</p></div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Satisfaction Guaranteed</h4><p>If you're not 100% happy with your detail, we'll make it right. No questions asked.</p></div>
+        </div>
+        <div class="reason">
+          <div class="reason-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><h4>Premium Products Only</h4><p>We only use professional-grade, eco-friendly detailing products safe for your vehicle's surfaces.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">Our Work</div>
+      <h2 class="section-title serif">Results That <span class="gold-text">Speak</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1604006852748-903fccbc4019?w=600&q=80" alt="Detail work" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Interior clean" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80" alt="Luxury car" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?w=600&q=80" alt="Paint shine" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=80" alt="Car wash" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Wheel clean" loading="lazy"/><div class="gallery-overlay"><div class="gallery-plus">+</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge">Reviews</div>
+      <h2 class="section-title serif">What Clients <span class="gold-text">Say</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Brought my M4 in for the Prestige package and the results were unbelievable. The paint looks better than when I drove it off the lot. These guys are absolute professionals."</p>
+        <div class="testi-author"><div class="testi-avatar">M</div><div><div class="testi-name">Marcus T.</div><div class="testi-vehicle">2022 BMW M4</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I had dog hair absolutely everywhere in my SUV — every seat, every crevice. They got every single strand out. Interior looks brand new. Will be a customer for life."</p>
+        <div class="testi-author"><div class="testi-avatar">J</div><div><div class="testi-name">Jennifer R.</div><div class="testi-vehicle">2021 Mercedes GLE</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The paint correction on my Charger is phenomenal. Swirl marks gone, paint is mirror smooth. Reasonably priced for the quality of work. Highly recommend!"</p>
+        <div class="testi-author"><div class="testi-avatar">D</div><div><div class="testi-name">DeShawn M.</div><div class="testi-vehicle">2019 Dodge Charger</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Quick, professional, and the results exceeded my expectations. The ceramic coating still has water beading perfectly 6 months later. Worth every penny."</p>
+        <div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Sarah K.</div><div class="testi-vehicle">2023 Audi Q5</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&q=80" alt="Detailing team" loading="lazy" style="height:100%;object-fit:cover;" />
+      </div>
+      <div class="about-text">
+        <div class="badge">Our Story</div>
+        <h2 class="section-title serif">Born in Norfolk.<br/><span class="gold-text">Built on Precision.</span></h2>
+        <p class="section-sub" style="margin-bottom:18px;">Precision Detailing was founded right here in Norfolk, Virginia with one simple belief: every car deserves to be treated like a showroom piece.</p>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:14px;">What started as a passion project quickly grew into one of the most trusted detailing operations in Hampton Roads. We specialize in bringing vehicles back to life — from daily drivers to luxury exotics.</p>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.75;">Whether it's your first detail or your tenth with us, you'll receive the same relentless attention to detail that's built our reputation in Norfolk and beyond.</p>
+        <div class="about-mini-stats">
+          <div class="mini-stat"><div class="mini-stat-num">500+</div><div class="mini-stat-label">Cars Detailed</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">5.0★</div><div class="mini-stat-label">Star Rating</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">100%</div><div class="mini-stat-label">Satisfaction</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner" style="background:#111;">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80" alt="Luxury car" loading="lazy"/></div>
+  <div class="overlay"></div>
+  <div class="cta-content">
+    <div class="badge">Schedule Today</div>
+    <h2 class="serif">Ready to Transform<br/><span class="gold-text">Your Vehicle?</span></h2>
+    <p>Book your appointment today and experience the Precision Detailing difference. Same-week appointments available.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-gold">
+        Book Your Appointment
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="tel:+17574470766" class="btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        (757) 447-0766
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="badge">Get in Touch</div>
+        <h2 class="section-title serif">Book Your <span class="gold-text">Detail</span></h2>
+        <p class="section-sub" style="margin-bottom:44px;">Fill out the form and we'll get back to you within a few hours to confirm your appointment. Flexible scheduling available.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="contact-detail-label">Phone</div><div class="contact-detail-value">(757) 447-0766</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="contact-detail-label">Email</div><div class="contact-detail-value">info@precisiondetailingnorfolk.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="contact-detail-label">Location</div><div class="contact-detail-value">Norfolk, Virginia 23504</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="contact-detail-label">Hours</div><div class="contact-detail-value">Mon–Sat: 8AM–6PM &nbsp;|&nbsp; Sun: 10AM–4PM</div></div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div id="formContainer">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input class="form-input" type="text" id="fname" placeholder="John Smith" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone *</label>
+              <input class="form-input" type="tel" id="fphone" placeholder="(757) 000-0000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input class="form-input" type="email" id="femail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vehicle (Year / Make / Model) *</label>
+            <input class="form-input" type="text" id="fvehicle" placeholder="2022 BMW M4" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service Interested In *</label>
+            <select class="form-input" id="fservice" required>
+              <option value="">Select a package...</option>
+              <option>Essential — $89</option>
+              <option>Signature — $179</option>
+              <option>Prestige — $299</option>
+              <option>Ceramic Coating</option>
+              <option>Custom / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Notes</label>
+            <textarea class="form-input" id="fnotes" placeholder="Specific concerns, preferred date/time, pet hair, stains..."></textarea>
+          </div>
+          <button class="btn-gold form-submit" onclick="submitForm()">
+            Request Appointment
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+        </div>
+        <div id="successMsg" class="success-msg" style="display:none;">
+          <div class="success-icon">✓</div>
+          <h3>Booking Request Sent!</h3>
+          <p>We'll reach out within a few hours to confirm your appointment. Thank you for choosing Precision Detailing!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">PD</div>
+          <div class="nav-logo-text">
+            <strong>Precision Detailing</strong>
+            <span>Norfolk, Virginia</span>
+          </div>
+        </div>
+        <p>Norfolk's premier auto detailing service. Professional results, every time — guaranteed.</p>
+        <div class="footer-social">
+          <div class="social-btn">F</div>
+          <div class="social-btn">IG</div>
+          <div class="social-btn">G</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Full Exterior Wash</a></li>
+          <li><a href="#services">Interior Deep Clean</a></li>
+          <li><a href="#services">Paint Correction</a></li>
+          <li><a href="#services">Ceramic Coating</a></li>
+          <li><a href="#services">Engine Detailing</a></li>
+          <li><a href="#services">Pet Hair Removal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>(757) 447-0766</li>
+          <li>info@precisiondetailingnorfolk.com</li>
+          <li>Norfolk, Virginia 23504</li>
+          <li style="margin-top:8px;">Mon–Sat: 8AM – 6PM</li>
+          <li>Sun: 10AM – 4PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Precision Detailing Norfolk. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const vehicle = document.getElementById('fvehicle').value.trim();
+    const service = document.getElementById('fservice').value;
+    if (!name || !phone || !email || !vehicle || !service) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
